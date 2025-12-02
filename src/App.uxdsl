@@ -1,34 +1,102 @@
 #root {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: density(8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.uxdsl-title{
-  @ds-typo (h1)
+/* CONTAINER: 
+   - Mobile: Vertical Stack
+   - Desktop: Horizontal Row with EQUAL SPACING
+*/
+.logo-row {
+  display: flex; 
+  /* Switch direction based on breakpoint */
+  flex-direction: xs(column) md(row);
+  align-items: center;
+  
+  /* CHANGED: Distribute items equally across the available width */
+  justify-content: space-evenly; 
+  
+  gap: density(4);
+  width: 100%;
+}
+
+/* ITEM (Logo Card):
+   - Mobile: Row Layout (Logo Left | Text Right)
+   - Desktop: Column Layout (Logo Top / Text Bottom)
+*/
+.logo-name {
+  @ds-surface (contained);
+  @ds-typo (h3);
+  display: flex;
+  
+  /* Switch internal layout based on breakpoint */
+  flex-direction: xs(row) md(column);
+  
+  align-items: center;
+  justify-content: center;
+  gap: density(4);
+  
+  /* Ensure consistent sizing */
+  width: xs(100%) md(25%); /* Fixed % width on desktop helps equal distribution */
+  min-width: density(28);
+}
+
+.logo-name h4 {
+  @ds-typo(body2);
+  margin: 0;
+  color: palette(text-primary);
+  text-align: xs(left) md(center);
+  /* Ensure text takes space in mobile row layout */
+  flex: xs(1) md(initial);
+}
+
+/* Parent container styling */
+.logo-container {
+  @ds-container(secondary outlined);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: density(4);
+  margin-bottom: density(6);
+  width: 100%;
 }
 
 .logo {
-  height: 6em;
-  padding: 1.5em;
+  padding: density(2);
   will-change: filter;
   transition: filter 300ms;
 }
+
+/* Logo sizing */
+img.logo,
+svg.logo {
+  height: 3em;
+  width: 3em;
+  min-width: 3em;
+  display: inline-block;
+  object-fit: contain;
+}
+
+/* Hover effects */
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0 0 2em palette(primary-main));
 }
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
+.logo.uxdsl:hover {
+  filter: drop-shadow(0 0 2em palette(secondary-main));
+}
 
+/* Animations */
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -37,10 +105,38 @@
   }
 }
 
+/* Main Card Styling */
 .card {
-  padding: 2em;
+  @ds-surface(contained);
+  padding: density(8);
+  border-radius: radius(4);
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content horizontally */
+  justify-content: center; /* Center content vertically if height allows */
+  gap: density(4);
+  width: xs(80%) md(60%);
+  max-width: density(96);
+  box-shadow: shadow(3);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-density(1));
+}
+
+h1 {
+  @ds-typo(h1);
+  margin-bottom: density(4);
+}
+
+button {
+  @ds-button(contained primary);
 }
 
 .read-the-docs {
-  color: #888;
+  @ds-typo(caption);
+  color: palette(text-secondary);
+  margin-top: density(8);
 }
