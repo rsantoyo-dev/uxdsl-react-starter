@@ -23,7 +23,7 @@ pnpm-debug.log*
 .DS_Store
 
 # Editor directories and files
-.vscode/
+# .vscode/
 .idea/
 
 # TypeScript
@@ -55,6 +55,7 @@ dist-ssr
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea
 .DS_Store
 *.suo
